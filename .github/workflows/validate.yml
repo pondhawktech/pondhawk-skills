@@ -1,0 +1,36 @@
+name: Validate
+
+# Every manifest and every skill, checked the way Claude Code reads them. --strict fails on what the
+# runtime would merely tolerate -- an unrecognised field, missing metadata -- because a marketplace
+# people install from should not rely on tolerance.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate the marketplace
+        run: claude plugin validate --strict .
+
+      - name: Validate each plugin
+        run: |
+          set -euo pipefail
+          for plugin in plugins/*/; do
+            echo "::group::${plugin}"
+            claude plugin validate --strict "${plugin}"
+            [ -d "${plugin}skills" ] && claude plugin validate --strict "${plugin}skills"
+            echo "::endgroup::"
+          done
