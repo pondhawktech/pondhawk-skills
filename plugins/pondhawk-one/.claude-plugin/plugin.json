@@ -1,7 +1,7 @@
 {
   "name": "pondhawk-one",
-  "description": "Building appliances for Pondhawk One: documenting and schema-checking the configuration the console edits.",
-  "version": "0.1.0",
+  "description": "Building appliances for Pondhawk One: creating and deploying them, and documenting and schema-checking the configuration the console edits.",
+  "version": "0.2.0",
   "author": {
     "name": "Pondhawk Technologies"
   }

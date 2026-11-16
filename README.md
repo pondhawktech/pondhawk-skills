@@ -25,6 +25,7 @@ For building appliances that Pondhawk One deploys.
 
 | Skill | What it does |
 |---|---|
+| `appliance` | Creates a Pondhawk One appliance, or makes an existing .NET web app into one, and takes it to a running deployment: the project and `Program.cs`, the publish rules the packager enforces, configuration, secrets, the mission role, verifying the gateway's identity token, the local database, logging, then packaging a numbered build, adding it to a mission with a route, pinning and deploying. |
 | `appliance-config` | Writes and maintains an appliance's `appliance-config.md` and `appliance-config-schema.json` -- the documentation the Pondhawk One console shows beside an appliance's configuration, and the JSON Schema it checks that configuration against as it is typed. Finds every option from the code, maps .NET types to the schema, and adds a test that fails the appliance's build when the two drift. |
 
 Claude uses a skill on its own when the task matches -- "document this appliance's configuration", or a
