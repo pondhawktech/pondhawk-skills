@@ -100,8 +100,18 @@ audience, another key or no token get 401.
   and `scope`; never trust a header for identity.
 - Give every route to one appliance the same `Audience` in the mission, so the appliance validates one
   audience whether the caller came by `Bff` or `Bearer`.
-- On an `Anonymous` route there is no token. The gateway still strips forgeable identity headers
-  (`X-Forwarded-User`, `Remote-User` and the like) and sets clean `X-Forwarded-For/Proto/Host`.
+- On an `Anonymous` route there is no token, and the caller's `Authorization` is dropped. The gateway
+  still strips forgeable identity headers (`X-Forwarded-User`, `Remote-User` and the like) and sets
+  clean `X-Forwarded-For/Proto/Host`.
+- On a `Passthrough` route there is no token either, but the caller's `Authorization` arrives
+  unchanged: for an appliance that checks credentials of its own, such as an identity provider
+  (`client_secret_basic`, access tokens it issued). There, never read `Authorization` as the
+  gateway's token. The gateway's own cookies and the forgeable identity headers are still dropped.
+- A route with `Match.Hosts` sends the request's own `Host`, one of the names it lists, so the
+  appliance can build URLs from it. A route without sends `Host: localhost:<port>`. Never build URLs
+  from `X-Forwarded-Host`.
+- The appliance listens on plain http on loopback. TLS ends in front of the gateway, and an https
+  destination is refused.
 - Under `dotnet run` there is no gateway; test authorized endpoints with tokens your tests mint, or
   leave them anonymous in development only.
 
