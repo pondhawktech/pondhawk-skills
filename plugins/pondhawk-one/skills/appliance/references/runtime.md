@@ -124,9 +124,11 @@ audience, another key or no token get 401.
   `CREATE DATABASE orders`) and **runs its own migrations at startup**, before it reports ready.
 - During a fleet rollout old and new builds run side by side against their own instances' databases;
   migrations must tolerate the previous build still running.
-- An installation can run without a local database (`LocalDatabase: false`, on every local VM and on
-  any multi-instance fleet). An appliance that needs one says so; it must fail at start, clearly, when
-  the socket is missing.
+- An installation can run without a local database (`LocalDatabase: false`, on any multi-instance
+  fleet). An appliance that needs one says so; it must fail at start, clearly, when the socket is
+  missing.
+- A local VM always has a local database. It is backed up when the VM uses an AWS emulator (such as
+  Floci) and not with Roles Anywhere.
 
 ## Logging
 
